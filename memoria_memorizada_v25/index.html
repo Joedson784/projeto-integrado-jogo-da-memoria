@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#24133f">
+  <title>Memória Memorizada</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="icon-button" id="help-button" aria-label="Ajuda"><img src="assets/btn_help.png" alt=""></button>
+      <a class="brand" href="#" aria-label="Memória Memorizada - início"><img src="assets/logo_triangle.png" alt=""><span>Memória<br>Memorizada</span></a>
+      <button class="icon-button" id="pause-button" aria-label="Pausar" hidden><img src="assets/btn_pause.png" alt=""></button>
+    </header>
+
+    <main>
+      <section class="screen active" id="home-screen">
+        <div class="hero">
+          <img class="hero-title" src="assets/title_plate.png" alt="">
+          <h1>Memória Memorizada</h1>
+          <p>Encontre os pares e complete os níveis.</p>
+        </div>
+        <nav class="main-menu" aria-label="Menu principal">
+          <button class="art-button primary" id="play-button">Jogar</button>
+          <button class="art-button" data-screen="chapters">Níveis</button>
+          <button class="art-button" data-screen="options">Opções</button>
+          <button class="art-button" data-screen="credits">Créditos</button>
+          <button class="art-button" data-screen="about">Sobre</button>
+        </nav>
+      </section>
+
+      <section class="screen" id="chapters-screen">
+        <div class="section-heading"><h2>Escolha um nível</h2><p>Selecione uma etapa para jogar.</p></div>
+        <div class="chapter-grid">
+          <button class="chapter-card" data-level="1"><img src="assets/chapter_1.png" alt=""><span>Nível 1</span></button>
+          <button class="chapter-card" data-level="2"><img src="assets/chapter_2.png" alt=""><span>Nível 2</span></button>
+          <button class="chapter-card" data-level="3"><img src="assets/chapter_3.png" alt=""><span>Nível 3</span></button>
+          <button class="chapter-card" data-level="4"><img src="assets/chapter_4.png" alt=""><span>Nível 4</span></button>
+        </div>
+        <button class="art-button back-button" data-screen="home">Voltar</button>
+      </section>
+
+      <section class="screen" id="game-screen">
+        <div class="game-hud">
+          <div class="hud-actions"><button class="small-art" id="game-back">Menu</button><button class="icon-button compact" id="game-help" aria-label="Ajuda"><img src="assets/btn_help.png" alt=""></button></div>
+          <div class="hud-stat"><small>NÍVEL</small><strong id="level-label">1</strong></div>
+          <div class="hud-stat"><small>TEMPO</small><strong id="timer">00:00</strong></div>
+          <div class="hud-stat"><small>VIRADAS</small><strong id="moves">0</strong></div>
+          <div class="hud-stat"><small>PARES</small><strong id="pairs">0/8</strong></div>
+          <button class="small-art" id="restart-button">Reiniciar</button>
+        </div>
+        <div class="board-frame"><div id="game-board" class="memory-board" aria-label="Tabuleiro de memória"></div></div>
+        <p class="game-hint" id="game-hint">Encontre todos os pares.</p>
+      </section>
+
+      <section class="screen" id="options-screen">
+        <div class="section-heading"><h2>Opções</h2></div>
+        <div class="options-panel">
+          <label for="music-volume">Música <output id="music-value">100%</output></label>
+          <input id="music-volume" type="range" min="0" max="100" value="100">
+          <label for="effects-volume">Efeitos <output id="effects-value">40%</output></label>
+          <input id="effects-volume" type="range" min="0" max="100" value="40">
+          <label for="board-size">Dificuldade</label>
+          <select id="board-size"><option value="8">Clássica — 8 pares</option><option value="10">Desafio — 10 pares</option><option value="12">Avançada — 12 pares</option></select>
+          <p class="muted">O controle de Efeitos ajusta os sons de embaralhar, botões, cartas e vitória. O de Música ajusta a trilha de fundo.</p>
+        </div>
+        <button class="art-button back-button" data-screen="home">Voltar</button>
+      </section>
+
+      <section class="screen" id="credits-screen">
+        <div class="section-heading"><h2>Créditos</h2></div>
+        <div class="text-panel"><p><strong>Memória Memorizada</strong></p><p>Projeto de jogo da memória desenvolvido com HTML, CSS e JavaScript.</p><p>Feito por j.a.d.n.r</p></div>
+        <button class="art-button back-button" data-screen="home">Voltar</button>
+      </section>
+
+      <section class="screen" id="about-screen">
+        <div class="section-heading"><h2>Sobre</h2></div>
+        <div class="text-panel"><p>Um jogo sobre virar cartas, encontrar combinações e exercitar a memória.</p><p>Escolha um nível, memorize as posições e encontre todos os pares.</p></div>
+        <button class="art-button back-button" data-screen="home">Voltar</button>
+      </section>
+    </main>
+    <footer>Memória Memorizada</footer>
+  </div>
+
+  <dialog id="pause-dialog" class="game-dialog">
+    <h2>Partida pausada</h2><p>Seu progresso está guardado nesta partida.</p>
+    <button class="art-button" id="resume-button">Continuar</button>
+    <button class="art-button" id="quit-button">Sair para o menu</button>
+  </dialog>
+  <dialog id="win-dialog" class="game-dialog">
+    <h2>Nível concluído!</h2><p id="win-summary"></p>
+    <button class="art-button" id="again-button">Jogar novamente</button>
+    <button class="art-button" id="chapters-button">Escolher nível</button>
+  </dialog>
+  <dialog id="help-dialog" class="game-dialog">
+    <h2>Como jogar</h2><p>Vire duas cartas por jogada. Se forem iguais, o par permanece aberto. Se forem diferentes, elas serão viradas novamente.</p>
+    <button class="art-button" id="close-help">Entendi</button>
+  </dialog>
+  <dialog id="welcome-dialog" class="game-dialog" aria-labelledby="welcome-text" tabindex="-1" autofocus>
+    <img src="assets/logo_triangle.png" alt="" width="72">
+    <h2 id="welcome-text">Bem-vindo ao Memória Memorizada. Tenha um bom jogo!</h2>
+    <button class="art-button" id="welcome-button">Certo</button>
+  </dialog>
+  <script src="js/som.js"></script>
+<script src="js/efeitos.js"></script>
+<script src="js/musica.js"></script>
+<script src="js/game.js" defer></script>
+</body>
+</html>
